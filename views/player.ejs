@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        .player-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            /* Scale up slightly and hide edges to remove YouTube UI elements */
+            transform: scale(1.05); 
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            /* Transparent but blocks interaction with YouTube's default UI */
+            background: rgba(0,0,0,0);
+        }
+        .custom-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: none; /* Hidden by default */
+        }
+        /* Hide the YouTube logo that often appears in the bottom right */
+        .logo-blocker {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 50px;
+            background: #000;
+            z-index: 15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="player-container">
+        <!-- YouTube Player with maximum parameters to hide branding -->
+        <iframe 
+            id="yt-player"
+            src="https://www.youtube.com/embed/<%= videoId %>?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+        
+        <!-- This overlay prevents users from clicking on the video to open it in YouTube -->
+        <div class="overlay"></div>
+        
+        <!-- Logo blocker to hide the watermark -->
+        <div class="logo-blocker"></div>
+    </div>
+
+    <script>
+        // Optional: Custom interaction logic can be added here
+        document.querySelector('.overlay').addEventListener('click', () => {
+             // In a more advanced version, we could use the YT IFrame API to play/pause
+             console.log('Interaction blocked or handled locally');
+        });
+    </script>
+</body>
+</html>
